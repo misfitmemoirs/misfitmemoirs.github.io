@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misfit Memoirs | Justin Gregg, games and music</title>
+<meta name="description" content="Justin Gregg makes games, and the music that plays in them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@700&display=swap">
+<style>
+/* Colors: change these to restyle the whole site */
+:root { --paper: #F2F3F5; --lines: #DDDFE3; --ink: #000000; --soft: #45464A; --ash: #666363; --blue: #6693C0; --blue-text: #3A6A9B; --red: #E41C3E; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink); font: 18px/1.55 'Atkinson Hyperlegible', sans-serif;
+  background: var(--paper);
+  background-image: linear-gradient(var(--lines) 1px, transparent 1px), linear-gradient(90deg, var(--lines) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.page { max-width: 1080px; margin: 0 auto; }
+.band { padding: 32px clamp(20px, 6vw, 96px); }
+.band.topbar { padding-top: 10px; padding-bottom: 10px; }
+/* Black areas: the bar at the top and the bottom of the page */
+.dark { color-scheme: dark; --blue-text: var(--blue); --ink: #FFFFFF; --soft: #C9CBCE; background: #000; color: #fff; }
+h1, h2, h3, .logo { font-family: 'Pixelify Sans', sans-serif; font-weight: 700; font-variant-ligatures: none; margin: 0; }
+h1 { font-size: clamp(38px, 6vw, 72px); line-height: 1.16; max-width: 13em; text-wrap: balance; }
+h2 { font-size: 44px; line-height: 1.1; }
+h3 { font-size: 34px; line-height: 1.1; }
+p { margin: 0; max-width: 36em; }
+a { color: var(--ink); }
+a:hover, .songs a:hover { color: var(--red); }
+.dark a:hover { color: #C3D6EA; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+svg { shape-rendering: crispEdges; display: block; }
+
+nav { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; justify-content: space-between; }
+nav div { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+nav a { padding: 10px 0; font-weight: 700; }
+.logo { font-size: 26px; }
+
+.intro { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 56px 0 24px; }
+.intro p { font-size: 20px; color: var(--soft); }
+/* Silver fade, like the Vanitas lettering */
+.dark h1, .dark h2 { background: linear-gradient(#FFFFFF 35%, #8E8F92); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 16px; }
+.button { display: inline-block; padding: 12px 24px; font-weight: 700; text-decoration: none; background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+.button.main { background: #000; color: #fff; }
+.dark .button.main { background: #fff; color: #000; }
+.button:hover, .dark .button:hover { background: var(--blue); border-color: var(--blue); color: #000; }
+.button.main:hover, .dark .button.main:hover { background: var(--red); border-color: var(--red); color: #fff; }
+
+section { padding: 72px 0 0; }
+main { padding-bottom: 88px !important; }
+.project { display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center; margin-top: 56px; }
+.photo { flex: 1 1 380px; max-width: 480px; min-width: 0; position: relative; background: #fff; padding: 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, .2); transform: rotate(-1.5deg); }
+.photo.right { transform: rotate(1.3deg); }
+.photo::before { content: ""; position: absolute; top: -14px; left: calc(50% - 60px); width: 120px; height: 30px; background: rgba(228, 28, 62, .88); transform: rotate(2deg); }
+.photo img { display: block; width: 100%; height: auto; }
+.sprite-panel { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: #D5D8DD; }
+.sprite-panel svg { width: 45%; height: auto; }
+.info { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.details { font-size: 16px; color: var(--soft); }
+
+.songs { list-style: none; margin: 32px 0 24px; padding: 0; background: #fff; border: 2px solid #000; }
+.songs li { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; padding: 20px 24px; }
+.songs li + li { border-top: 1px solid #B9BCC2; }
+.songs li > div { flex: 1 1 280px; min-width: 0; color: var(--soft); }
+.songs div > strong { color: var(--ink); }
+.songs strong { font-size: 20px; }
+/* Blue text. --blue is the exact Vanitas blue, --blue-text is a deeper shade that reads better on white */
+h3, .logo, .details strong, .links a, .songs a, .songs a strong { color: var(--blue-text); }
+.songs a:hover, .songs a:hover strong { color: var(--red); }
+.links a:hover { color: #fff; }
+
+/* Song player: dashed track with a diamond handle */
+.songs li > .player { display: flex; align-items: center; gap: 16px; }
+.play { flex: none; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border: 2px solid #000; border-radius: 50%; background: #fff; color: #000; cursor: pointer; }
+.play:hover { border-color: var(--blue); color: var(--blue); }
+.playing .play { background: var(--red); border-color: var(--red); color: #fff; }
+.play svg { width: 20px; height: 20px; }
+.play .pause-icon, .playing .play .play-icon { display: none; }
+.playing .play .pause-icon { display: block; }
+.seek { --done: 0%; --color: #000; flex: 1; min-width: 0; height: 32px; margin: 0; appearance: none; -webkit-appearance: none; cursor: pointer;
+  background: repeating-linear-gradient(90deg, transparent 0 10px, #fff 10px 15px) center / 100% 3px no-repeat, linear-gradient(90deg, var(--color) var(--done), var(--ash) var(--done)) center / 100% 3px no-repeat; }
+.seek:hover { --color: var(--blue); }
+.playing .seek { --color: var(--red); }
+.seek::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 27px; border: 0; background: var(--color); clip-path: polygon(22% 0, 78% 0, 100% 35%, 50% 100%, 0 35%); }
+.seek::-moz-range-thumb { width: 24px; height: 27px; border: 0; border-radius: 0; background: var(--color); clip-path: polygon(22% 0, 78% 0, 100% 35%, 50% 100%, 0 35%); }
+.time { flex: none; width: 3em; font-size: 16px; text-align: right; }
+
+
+footer { padding-top: 56px !important; padding-bottom: 56px !important; }
+footer .page { display: flex; flex-wrap: wrap; gap: 32px 64px; }
+footer .about { flex: 999 1 420px; display: flex; flex-direction: column; gap: 14px; }
+footer p { color: var(--soft); }
+.skull { width: 72px; height: 72px; }
+.links { flex: 1 1 240px; display: flex; flex-direction: column; }
+.links a { padding: 9px 0; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="band dark topbar"><div class="page">
+<nav aria-label="Main">
+  <span class="logo">Misfit Memoirs</span>
+  <div><a href="#games">Games</a><a href="#music">Music</a><a href="#me">Me</a></div>
+</nav>
+</div></header>
+
+<main class="band"><div class="page">
+<div class="intro">
+  <h1>Hi, I'm Justin.<br>I make games and the music in them.</h1>
+  <p>I'm a game design student at Rider University.</p>
+  <div class="buttons"><a class="button main" href="#games">See the games</a><a class="button" href="#music">Hear the music</a></div>
+</div>
+
+<section id="games">
+  <h2>Games</h2>
+
+  <!-- CRANE GAME -->
+  <article class="project">
+    <div class="photo"><img src="crane-game.png" width="865" height="858" alt="Crane Game: a claw on a swinging chain holds a red and white gacha ball above a pit of gachas while a bomb explodes"></div>
+    <div class="info">
+      <svg width="80" height="80" viewBox="0 0 16 16" aria-hidden="true"><path fill="#000000" d="M7 0h2v4h-2zM5 4h6v3h-6zM3 7h3v2h-3zM10 7h3v2h-3zM2 9h2v4h-2zM12 9h2v4h-2zM3 13h2v1h-2zM11 13h2v1h-2z"/><path fill="#E41C3E" d="M6 9h4v1h1v2h-6v-2h1z"/><path fill="#6693C0" d="M5 12h6v2h-1v1h-4v-1h-1z"/></svg>
+      <h3>Crane Game</h3>
+      <p>Grab gachas, drop them in the chute, and watch out for the ones that explode. The claw hangs on a chain of springs, so it really swings. It's still early, and I want to turn it into a roguelike.</p>
+      <p class="details"><strong>Godot / prototype.</strong> I did the programming, the music, and most of the sprites. Scoreboard and devil gacha sprites by Lynsanity, pixel explosions by Will Tice.</p>
+      <a class="button main" href="https://misfitmemoirs.itch.io/crane-game">Play Crane Game</a>
+    </div>
+  </article>
+
+  <!-- SHOTGUN PARKOUR: swap the sprite-panel div for an <img> once there's a screenshot -->
+  <article class="project">
+    <div class="photo right"><div class="sprite-panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#E41C3E" d="M5 1h6v10h-6z"/><path fill="#FF9AAB" d="M6 2h1v8h-1z"/><path fill="#000000" d="M4 1h1v10h-1zM11 1h1v10h-1zM5 0h6v1h-6zM3 11h10v4h-10z"/><path fill="#6693C0" d="M4 12h8v2h-8z"/></svg></div></div>
+    <div class="info">
+      <h3>Shotgun Parkour</h3>
+      <p>A 3D platformer where the shotgun is how you get around. Shoot, jump, and slide to build speed and height through the level. My best run is 27 seconds.</p>
+      <p class="details"><strong>Unreal Engine / level design class.</strong> I did the programming and built the level layout. All assets are Unreal defaults.</p>
+      <a class="button main" href="https://misfitmemoirs.itch.io/shotgun-parkour">Get Shotgun Parkour</a>
+    </div>
+  </article>
+</section>
+
+<section id="music">
+  <h2>Music</h2>
+  <p style="margin-top: 16px">Mostly game music, mostly made with old game soundfonts.</p>
+  <ul class="songs">
+    <li><div><strong>Metallic Foe Approaches</strong><br>Battle theme. Chiptune meets orchestra.</div><div class="player"><audio preload="metadata" src="metallic-foe-approaches.m4a"></audio><button class="play" type="button" aria-label="Play Metallic Foe Approaches"><svg class="play-icon" viewBox="0 0 8 8" aria-hidden="true"><path fill="currentColor" d="M2 0h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1z"/></svg><svg class="pause-icon" viewBox="0 0 8 8" aria-hidden="true"><path fill="currentColor" d="M1 0h2v8h-2zM5 0h2v8h-2z"/></svg></button><input class="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Position in Metallic Foe Approaches"><span class="time">0:00</span></div></li>
+    <li><div><strong>Crane Game theme</strong><br>80s/90s arcade rock, inspired by gacha machines and claw games.</div><div class="player"><audio preload="metadata" src="crane-game-theme.m4a"></audio><button class="play" type="button" aria-label="Play Crane Game theme"><svg class="play-icon" viewBox="0 0 8 8" aria-hidden="true"><path fill="currentColor" d="M2 0h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1z"/></svg><svg class="pause-icon" viewBox="0 0 8 8" aria-hidden="true"><path fill="currentColor" d="M1 0h2v8h-2zM5 0h2v8h-2z"/></svg></button><input class="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Position in Crane Game theme"><span class="time">0:00</span></div></li>
+    <li><div><strong>Battle GO</strong><br>Featured in Rider's Fall 2026 showcase.</div><div class="player"><audio preload="metadata" src="battle-go.m4a"></audio><button class="play" type="button" aria-label="Play Battle GO"><svg class="play-icon" viewBox="0 0 8 8" aria-hidden="true"><path fill="currentColor" d="M2 0h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1z"/></svg><svg class="pause-icon" viewBox="0 0 8 8" aria-hidden="true"><path fill="currentColor" d="M1 0h2v8h-2zM5 0h2v8h-2z"/></svg></button><input class="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Position in Battle GO"><span class="time">0:00</span></div></li>
+    <li><div><strong>Velvet Woods</strong><br>Mystical woodwinds meet soul and classic rock guitar. Made for a friend.</div><div><a href="https://soundcloud.com/jusag8/velvet-woods-4-lyn-ogg"><strong>Listen on SoundCloud</strong></a></div></li>
+  </ul>
+</section>
+</div></main>
+
+<footer id="me" class="band dark"><div class="page">
+  <div class="about">
+    <svg class="skull" viewBox="0 0 14 14" aria-hidden="true"><path fill="#E6E7E8" d="M4 1h6v1h1v1h1v5h-1v1h-1v4h-6v-4h-1v-1h-1v-5h1v-1h1z"/><path fill="#000000" d="M4 5h2v2h-2zM6 8h2v1h-2zM5 11h1v2h-1zM8 11h1v2h-1z"/><path fill="#E41C3E" d="M8 5h2v1h0v1h-2z"/></svg>
+    <h2>Me</h2>
+    <p>Game design major, guitar player, pep band bassist. I want to make an indie game.</p>
+  </div>
+  <div class="links">
+    <a href="mailto:jusag8@gmail.com">jusag8@gmail.com</a>
+    <a href="https://misfitmemoirs.itch.io">itch.io</a>
+    <a href="https://twitter.com/misfitmemoirs">Twitter</a>
+    <a href="https://www.instagram.com/misfit.memoirs">Instagram</a>
+  </div>
+</div></footer>
+
+<script>
+// Song players: play/pause, drag the diamond to skip, one song at a time
+const formatTime = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+const players = [...document.querySelectorAll('.player')];
+
+players.forEach(player => {
+  const song = player.querySelector('audio');
+  const button = player.querySelector('.play');
+  const seek = player.querySelector('.seek');
+  const time = player.querySelector('.time');
+  const songName = button.getAttribute('aria-label').replace('Play ', '');
+
+  const showPosition = () => {
+    const percent = song.duration ? song.currentTime / song.duration * 100 : 0;
+    seek.value = percent;
+    seek.style.setProperty('--done', percent + '%');
+    seek.setAttribute('aria-valuetext', formatTime(song.currentTime));
+    time.textContent = formatTime(song.currentTime || song.duration || 0);
+  };
+
+  button.addEventListener('click', () => song.paused ? song.play() : song.pause());
+  seek.addEventListener('input', () => {
+    if (song.duration) song.currentTime = seek.value / 100 * song.duration;
+    showPosition();
+  });
+  song.addEventListener('loadedmetadata', showPosition);
+  song.addEventListener('timeupdate', showPosition);
+  showPosition();
+  song.addEventListener('ended', () => { song.currentTime = 0; });
+  song.addEventListener('pause', () => {
+    player.classList.remove('playing');
+    button.setAttribute('aria-label', 'Play ' + songName);
+  });
+  song.addEventListener('play', () => {
+    player.classList.add('playing');
+    button.setAttribute('aria-label', 'Pause ' + songName);
+    players.forEach(other => { if (other !== player) other.querySelector('audio').pause(); });
+  });
+});
+</script>
+</body>
+</html>
